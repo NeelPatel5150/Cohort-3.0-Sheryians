@@ -43,5 +43,3 @@ await index.documents.upsert({
     content: chunks[index],
   })),
 })
-
-
