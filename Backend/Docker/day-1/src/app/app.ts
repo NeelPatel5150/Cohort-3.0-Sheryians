@@ -5,10 +5,19 @@ const app = express();
 app.use(morgan("dev"));
 
 app.get("/", (req, res) => {
-
   res.status(200).json({
-    message:"Hello World!"
-  })
+    message: "Hello World!",
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    message: "Server is Running",
+    uptime: process.uptime(),
+    memory: process.memoryUsage(),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 export default app;
